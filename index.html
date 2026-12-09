@@ -222,7 +222,7 @@
       </div>
 
       <!-- Category Pills -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1"></div>
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pt-1"></div>
     </section>
 
     <!-- Results Summary Bar -->
@@ -254,44 +254,30 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 mb-1">
             <span id="detailCategory" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-orange-950 text-[10px] font-extrabold uppercase">Category</span>
-            <span id="detailPrice" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold">₹15,000 पासून</span>
           </div>
           <h3 id="detailName" class="font-extrabold text-lg sm:text-xl truncate">Business Name</h3>
           <p id="detailLocation" class="text-xs text-amber-100 flex items-center gap-1">📍 Location</p>
         </div>
         <button id="closeDetailModalBtn" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold shrink-0">✕</button>
       </div>
-
       <div class="p-5 overflow-y-auto space-y-5 flex-1">
         <div id="detailDateStatusBox" class="hidden p-3 rounded-2xl border flex items-center justify-between">
           <span class="text-xs font-bold">निवडलेल्या तारखेची स्थिती (<span id="detailSelectedDate"></span>):</span>
           <span id="detailDateBadge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
         </div>
-
         <div>
           <h4 class="font-bold text-sm text-slate-800 mb-2">📸 कामाचे फोटो</h4>
           <div id="detailPhotos" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
-
-        <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 space-y-1.5">
-          <h4 class="font-bold text-sm text-amber-950 flex items-center gap-1.5">
-            <span>✨</span> उपलब्ध सुविधा व एक्स्ट्रा टीम
-          </h4>
+        <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
+          <h4 class="font-bold text-sm text-amber-950 flex items-center gap-1.5"><span>✨</span> उपलब्ध सुविधा व एक्स्ट्रा टीम</h4>
           <p id="detailFacilities" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
         </div>
-
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-slate-800">📅 डिसेंबर २०२६ - उपलब्धता</h4>
-            <div class="flex items-center gap-2 text-[10px] font-bold">
-              <span class="text-emerald-700">🟢 उपलब्ध</span>
-              <span class="text-rose-700">🔴 बुक</span>
-            </div>
-          </div>
+        <div>
+          <h4 class="font-bold text-sm text-slate-800 mb-2">📅 डिसेंबर २०२६ बुकिंग स्थिती</h4>
           <div id="detailMiniCalendar" class="grid grid-cols-7 gap-1.5 text-center"></div>
         </div>
       </div>
-
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-col sm:flex-row gap-2.5">
         <a id="detailYoutubeBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm text-center shadow-md transition flex items-center justify-center gap-2">
           <span>▶️</span> YouTube व्हिडिओ पहा
@@ -303,7 +289,101 @@
     </div>
   </div>
 
-  <!-- ==================== 5. VENDOR OTP LOGIN / REGISTER + UPI MODAL ==================== -->
+  <!-- ==================== 5. VENDOR LOGIN / REGISTER MODAL ==================== -->
+  <div id="vendorAuthModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bhagwa-header text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">व्यावसायिक लॉगिन / नोंदणी</h3>
+          <p class="text-xs text-amber-100">२ महिने पूर्णपणे मोफत सेवा!</p>
+        </div>
+        <button id="closeAuthModalBtn" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div id="authTabsBar" class="flex border-b border-slate-200 bg-slate-50">
+        <button id="tabLoginBtn" class="flex-1 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700 bg-white">लॉगिन (Login)</button>
+        <button id="tabRegisterBtn" class="flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500">नवीन नोंदणी (मोफत)</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <!-- Direct Mobile + 6-Digit PIN Login Form -->
+        <form id="vendorLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">नोंदणीकृत मोबाईल नंबर *</label>
+            <input id="loginMobileInput" type="tel" maxlength="10" required placeholder="१० अंकी मोबाईल नंबर" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">६-अंकी PIN / पासवर्ड *</label>
+            <div class="relative">
+              <input id="loginPinInput" type="password" maxlength="6" required placeholder="••••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <button type="button" onclick="togglePasswordVisibility('loginPinInput', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition">
+            लॉगिन करा
+          </button>
+        </form>
+
+        <!-- Clean Register Form (2 Months Free, No Payment) -->
+        <form id="vendorRegisterForm" class="hidden space-y-3.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center text-xs font-bold text-emerald-800">
+            🎉 पहिले २ महिने नोंदणी पूर्णपणे मोफत!
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">व्यवसायाचे नाव *</label>
+            <input id="regName" type="text" required placeholder="उदा. राजहंस डीजे & साऊंड" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">स्वतःचे नाव (मालक) *</label>
+            <input id="regOwnerName" type="text" required placeholder="उदा. राजेश पाटील" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">मोबाईल नंबर *</label>
+              <input id="regPhone" type="tel" maxlength="10" required placeholder="9822001122" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">कॅटेगरी *</label>
+              <select id="regCategory" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                <option value="Band">Band</option>
+                <option value="DJ">DJ</option>
+                <option value="Sound System">Sound System</option>
+                <option value="Mandap">Mandap</option>
+                <option value="Dhol-Tasha">Dhol-Tasha</option>
+                <option value="Photographer">Photographer</option>
+                <option value="Live Show">Live Show</option>
+                <option value="Orchestra">Orchestra</option>
+                <option value="Aachari">Aachari</option>
+                <option value="Caterers">Caterers</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">जिल्हा *</label>
+              <input id="regDistrict" type="text" required placeholder="उदा. नाशिक" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">तालुका *</label>
+              <input id="regTaluka" type="text" required placeholder="उदा. मालेगाव" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">६-अंकी PIN / पासवर्ड सेट करा *</label>
+            <div class="relative">
+              <input id="regPin" type="password" maxlength="6" minlength="6" required placeholder="••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold tracking-widest" />
+              <button type="button" onclick="togglePasswordVisibility('regPin', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+            मोफत नोंदणी पूर्ण करा
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MASTER ADMIN PANEL (ID: 7057163216 | PIN: 171998) ==================== -->
   <div id="vendorAuthModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bhagwa-header text-white px-5 py-4 flex items-center justify-between">
@@ -456,7 +536,7 @@
         <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl mx-auto">🔐</div>
         <div>
           <h4 class="font-bold text-base text-slate-900">Admin लॉगिन</h4>
-          <p class="text-xs text-slate-500 mt-1">Admin ID: <code>7057163216</code> | PIN: <code>1234</code></p>
+          <p class="text-xs text-slate-500 mt-1">Admin ID: <code>7057163216</code> | PIN: <code>••••••</code></p>
         </div>
         <div class="max-w-xs mx-auto space-y-2.5 text-left">
           <div>
@@ -536,46 +616,47 @@
               <h4 class="font-extrabold text-sm text-amber-950">कोणाकडे किती बाकी आहे (Pending Dues)</h4>
               <p class="text-[11px] text-amber-800">थेट ग्राहकाच्या WhatsApp वर पेमेंट रिमाइंडर पाठवा</p>
             </div>
-            <span id="totalPendingAmount" class="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-extrabold">₹0</span>
+            <div class="text-right">
+              <span class="text-[10px] font-bold text-amber-800 block">एकूण बाकी</span>
+              <span id="totalPendingAmount" class="font-extrabold text-base text-rose-700">₹0</span>
+            </div>
           </div>
           <div id="pendingDuesList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Tab 3: Profile & App PIN Settings -->
-        <div id="dashTabSettings" class="hidden space-y-5">
-          <!-- Set / Change App Password (PIN) -->
+        <!-- Tab 3: Settings & PIN -->
+        <div id="dashTabSettings" class="hidden space-y-4">
+          <!-- Set / Change App Password (6-Digit PIN) -->
           <form id="changePinForm" class="bg-orange-50/70 border border-orange-200 rounded-2xl p-4 space-y-3">
-            <h4 class="font-bold text-sm text-orange-950">🔐 अ‍ॅप पासवर्ड (PIN) सेट / बदला</h4>
+            <h4 class="font-bold text-sm text-orange-950">🔐 ६-अंकी PIN / पासवर्ड बदला</h4>
             <div class="flex gap-2">
-              <input id="newAppPinInput" type="password" maxlength="4" required placeholder="नवीन ४-अंकी PIN" class="flex-1 px-3.5 py-2 bg-white border border-orange-200 rounded-xl text-sm font-bold" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shrink-0">
+              <input id="newAppPinInput" type="password" maxlength="6" minlength="6" required placeholder="नवीन ६-अंकी PIN" class="flex-1 px-3.5 py-2.5 bg-white border border-orange-200 rounded-xl text-sm font-bold tracking-widest" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shrink-0">
                 PIN सेव्ह करा
               </button>
             </div>
           </form>
 
-          <!-- Update Business Profile -->
-          <form id="dashProfileForm" class="space-y-3 bg-white rounded-2xl p-4 border border-slate-200">
-            <h4 class="font-bold text-sm text-slate-900">✏️ व्यवसायाची माहिती अपडेट करा</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp नंबर</label>
-                <input id="dashPhone" type="tel" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">सुरुवातीची किंमत (₹)</label>
-                <input id="dashPrice" type="number" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-              </div>
+          <!-- Update Business Profile (YouTube, Photos, Facilities) -->
+          <form id="dashProfileForm" class="space-y-3.5 bg-white rounded-2xl p-4 border border-slate-200">
+            <h4 class="font-bold text-sm text-slate-900">✏️ व्यवसायाची माहिती, फोटो व व्हिडिओ अपडेट करा</h4>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp नंबर</label>
+              <input id="dashPhone" type="tel" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">YouTube व्हिडिओ लिंक</label>
-              <input id="dashYoutube" type="url" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+              <input id="dashYoutube" type="url" placeholder="https://youtube.com/..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">बँड / व्यवसायाचे फोटो (URLs कॉमा देऊन टाका)</label>
+              <textarea id="dashPhotos" rows="2" placeholder="https://.../photo1.jpg, https://.../photo2.jpg" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">उपलब्ध सुविधा व एक्स्ट्रा टीम</label>
-              <textarea id="dashFacilities" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+              <textarea id="dashFacilities" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
               माहिती सेव्ह करा
             </button>
           </form>
@@ -584,60 +665,70 @@
     </div>
   </div>
 
-  <!-- ==================== 9. PRIVATE LEDGER DATE EDIT MODAL ==================== -->
+  <!-- ==================== 9. PRIVATE LEDGER DATE EDIT MODAL (SPACIOUS) ==================== -->
   <div id="ledgerDateModal" class="fixed inset-0 z-[65] hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">बुकिंग व हिशोब नोंदवा</h3>
-          <p class="text-xs text-amber-300 font-bold">तारीख: <span id="ledgerDateLabel"></span></p>
+          <h3 class="font-bold text-base sm:text-lg">बुकिंग व हिशोब डायरी</h3>
+          <p class="text-xs text-amber-300 font-bold mt-0.5">📅 तारीख: <span id="ledgerDateLabel"></span></p>
         </div>
         <button id="closeLedgerModalBtn" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <form id="ledgerDateForm" class="p-5 space-y-3">
+      <form id="ledgerDateForm" class="p-5 sm:p-6 overflow-y-auto space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">स्थिती (Status)</label>
-          <select id="ledgerStatus" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">स्थिती (Status)</label>
+          <select id="ledgerStatus" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold">
             <option value="booked">🔴 बुक (Booked)</option>
             <option value="available">🟢 उपलब्ध (Available / रिकामा)</option>
           </select>
         </div>
 
-        <div id="ledgerFields" class="space-y-2.5">
-          <div class="grid grid-cols-2 gap-2.5">
+        <div id="ledgerFields" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">ग्राहकाचे नाव *</label>
-              <input id="ledgerCustName" type="text" placeholder="उदा. संतोष पाटील" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+              <input id="ledgerCustName" type="text" placeholder="उदा. संतोष पाटील" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">ग्राहकाचा मोबाईल</label>
-              <input id="ledgerCustPhone" type="tel" placeholder="9822001122" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+              <input id="ledgerCustPhone" type="tel" maxlength="10" placeholder="9822001122" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">कार्यक्रमाचा प्रकार</label>
-            <input id="ledgerEventType" type="text" placeholder="उदा. लग्न वरात / हळद" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            <input id="ledgerEventType" type="text" placeholder="उदा. लग्न वरात / हळद" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
           </div>
 
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">ठरलेली रक्कम (₹)</label>
-              <input id="ledgerTotal" type="number" min="0" value="0" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">ठरलेली रक्कम (₹)</label>
+              <input id="ledgerTotal" type="number" min="0" value="0" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">अ‍ॅडव्हान्स (₹)</label>
-              <input id="ledgerAdvance" type="number" min="0" value="0" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-emerald-700" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">अ‍ॅडव्हान्स (₹)</label>
+              <input id="ledgerAdvance" type="number" min="0" value="0" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-emerald-700" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">बाकी रक्कम (₹)</label>
-              <input id="ledgerBalance" type="number" readonly value="0" class="w-full px-2.5 py-2 bg-rose-50 border border-rose-200 rounded-xl text-sm font-extrabold text-rose-700" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">बाकी रक्कम (₹)</label>
+              <input id="ledgerBalance" type="number" readonly value="0" class="w-full px-3 py-2.5 bg-rose-50 border border-rose-200 rounded-xl text-sm font-extrabold text-rose-700" />
             </div>
+          </div>
+
+          <!-- WhatsApp Receipt & Payment Reminder Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button type="button" id="sendWaReceiptBtn" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>🧾</span> WhatsApp पावती पाठवा
+            </button>
+            <button type="button" id="sendWaReminderBtn" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>💰</span> WhatsApp पेमेंट रिमाइंडर
+            </button>
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition">
-          डायरीत सेव्ह करा
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition">
+          डायरीत सेव्ह करा (Real-Time)
         </button>
       </form>
     </div>
@@ -695,7 +786,7 @@
     // 1. CONSTANTS & INITIAL DATA
     // ==========================================
     const CATEGORIES = [
-      "All", "Band", "DJ", "Mandap", "Dhol-Tasha",
+      "All", "Band", "DJ", "Sound System", "Mandap", "Dhol-Tasha",
       "Photographer", "Live Show", "Orchestra", "Aachari", "Caterers"
     ];
 
@@ -708,113 +799,43 @@
       {
         id: 1,
         status: "active",
-        utr: "PAID-DEMO",
         name: "जय मल्हार शाही ब्रास बँड",
         category: "Band",
-        city: "मालेगाव (Malegaon)",
+        city: "मालेगाव, जि. नाशिक",
         phone: "9876543210",
-        appPin: "1234",
-        price: 18000,
+        appPin: "123456",
         facilities: "२० लोकांचा शाही बँड, २ जनरेटर, एक्स्ट्रा एलईडी लाईटिंग, पारंपारिक व नवीन गाण्यांचा ताफा.",
         youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/9A3412/FEF3C7?text=Shahi+Brass+Band",
-          "https://placehold.co/600x400/D97706/FFFFFF?text=Wedding+Procession"
-        ],
-        bookedDates: ["2026-12-14", "2026-12-18", "2026-12-25"],
-        ledger: {
-          "2026-12-14": { customerName: "राजेश शिंदे", customerPhone: "9822001122", eventType: "वरात", total: 18000, advance: 8000 },
-          "2026-12-18": { customerName: "संदीप पवार", customerPhone: "9822003344", eventType: "लग्न मिरवणूक", total: 20000, advance: 5000 }
-        }
+        photos: ["https://placehold.co/600x400/EA580C/ffffff?text=Shahi+Brass+Band"],
+        bookedDates: ["2026-12-14", "2026-12-18"],
+        ledger: {}
       },
       {
         id: 2,
         status: "active",
-        utr: "PAID-DEMO",
-        name: "रॉयल बीट्स डीजे & साऊंड",
-        category: "DJ",
-        city: "नाशिक (Nashik)",
+        name: "रॉयल बीट्स डीजे & साऊंड सिस्टम",
+        category: "Sound System",
+        city: "नाशिक",
         phone: "9822003344",
-        appPin: "1234",
-        price: 12000,
+        appPin: "123456",
         facilities: "हाय-बेस JBL साऊंड सिस्टम, शार्पी लाईट्स, स्मोक मशीन, कोल्ड फायर व हळद-संगीत स्पेशल सेटअप.",
         youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/1E1B4B/FDE047?text=Royal+DJ+Setup"
-        ],
+        photos: ["https://placehold.co/600x400/1E1B4B/FDE047?text=Royal+Sound+System"],
         bookedDates: ["2026-12-12", "2026-12-18"],
         ledger: {}
       },
       {
         id: 3,
         status: "active",
-        utr: "PAID-DEMO",
         name: "मंगलमूर्ती मंडप & डेकोरेटर्स",
         category: "Mandap",
-        city: "पुणे (Pune)",
+        city: "पुणे",
         phone: "9822005566",
-        appPin: "1234",
-        price: 35000,
+        appPin: "123456",
         facilities: "वॉटरप्रूफ जर्मन हँगर मंडप, फुलांची सजावट, व्हीआयपी स्टेज, कुलर व जनरेटर सुविधा.",
         youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/B45309/FFFFFF?text=Grand+Mandap+Decor"
-        ],
-        bookedDates: ["2026-12-15", "2026-12-22"],
-        ledger: {}
-      },
-      {
-        id: 4,
-        status: "active",
-        utr: "PAID-DEMO",
-        name: "शिवगर्जना ढोल-ताशा पथक",
-        category: "Dhol-Tasha",
-        city: "जळगाव (Jalgaon)",
-        phone: "9822007788",
-        appPin: "1234",
-        price: 15000,
-        facilities: "३० वादकांचे पथक, पारंपारिक भगवे ध्वज, नवरदेवाच्या स्वागतासाठी खास गावरान ठेका.",
-        youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/EA580C/FFFFFF?text=Dhol+Tasha+Pathak"
-        ],
-        bookedDates: ["2026-12-14"],
-        ledger: {}
-      },
-      {
-        id: 5,
-        status: "active",
-        utr: "PAID-DEMO",
-        name: "अन्नपूर्णा आचारी & केटरर्स",
-        category: "Caterers",
-        city: "धुळे (Dhule)",
-        phone: "9822009900",
-        appPin: "1234",
-        price: 25000,
-        facilities: "५०० ते ३००० लोकांचे जेवण, अनुभवी आचारी टीम, बुफे काउंटर, स्वच्छता व चविष्ट खान्देशी-मराठी मेजवानी.",
-        youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/047857/FFFFFF?text=Annapurna+Caterers"
-        ],
-        bookedDates: ["2026-12-16"],
-        ledger: {}
-      },
-      {
-        id: 6,
-        status: "pending",
-        utr: "434598120045",
-        name: "सूर-संगम लाईव्ह ऑर्केस्ट्रा",
-        category: "Orchestra",
-        city: "मालेगाव (Malegaon)",
-        phone: "9822006677",
-        appPin: "1234",
-        price: 20000,
-        facilities: "१० गायक व वादक, मराठी-हिंदी जुनी व नवीन गाणी, अँकरिंग व साऊंड सिस्टमसह.",
-        youtube: "https://www.youtube.com",
-        photos: [
-          "https://placehold.co/600x400/7E22CE/FFFFFF?text=Live+Orchestra"
-        ],
-        bookedDates: [],
+        photos: ["https://placehold.co/600x400/BE123C/ffffff?text=Grand+Mandap+Decor"],
+        bookedDates: ["2026-12-15"],
         ledger: {}
       }
     ];
@@ -824,66 +845,40 @@
     let searchDate = "";
     let searchText = "";
     let loggedInVendorId = null;
-    let isAppUnlocked = false;
-    let pendingRegVendorId = null;
     let dashYear = 2026;
-    let dashMonth = 11; // Dec 2026
+    let dashMonth = 11;
     let selectedLedgerDateKey = "";
     let deferredInstallPrompt = null;
 
     // ==========================================
-    // 2. INITIALIZATION & PWA REGISTRATION
+    // 2. INITIALIZATION
     // ==========================================
     document.addEventListener("DOMContentLoaded", () => {
       renderCategoryTabs();
       renderVendors();
       setupEventListeners();
-      registerServiceWorker();
-      syncVendorsFromFirestore();
+
+      if (db) {
+        db.collection("vendors").onSnapshot((snapshot) => {
+          if (!snapshot.empty) {
+            const cloudVendors = [];
+            snapshot.forEach(doc => cloudVendors.push(doc.data()));
+            if (cloudVendors.length > 0) {
+              vendors = cloudVendors;
+              localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
+              renderVendors();
+            }
+          }
+        }, () => {});
+      }
     });
 
-    function syncVendorsFromFirestore() {
-      if (!db) return;
-      db.collection("vendors").onSnapshot((snapshot) => {
-        if (snapshot.empty) {
-          // Seed default vendors to Firestore on first run
-          DEFAULT_VENDORS.forEach(v => {
-            db.collection("vendors").doc(String(v.id)).set(v).catch(() => {});
-          });
-          return;
-        }
-        const cloudVendors = [];
-        snapshot.forEach(doc => cloudVendors.push(doc.data()));
-        if (cloudVendors.length > 0) {
-          vendors = cloudVendors.sort((a, b) => b.id - a.id);
-          localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
-          renderVendors();
-          if (!document.getElementById("masterAdminContent").classList.contains("hidden")) {
-            renderMasterAdminLists();
-          }
-        }
-      }, (err) => {
-        console.warn("Firestore sync error:", err);
-      });
-    }
-
-    function registerServiceWorker() {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        const banner = document.getElementById("pwaInstallBanner");
-        if (banner) banner.classList.remove("hidden");
-      });
-      window.addEventListener("appinstalled", () => {
-        deferredInstallPrompt = null;
-        const banner = document.getElementById("pwaInstallBanner");
-        if (banner) banner.classList.add("hidden");
-        showToast("TarikhFix अ‍ॅप यशस्वीरित्या इन्स्टॉल झाले!");
-      });
-    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.classList.remove("hidden");
+    });
 
     function saveVendors() {
       localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
@@ -892,10 +887,6 @@
           db.collection("vendors").doc(String(v.id)).set(v).catch(() => {});
         });
       }
-    }
-
-    function saveVendors() {
-      localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
     }
 
     // ==========================================
@@ -908,7 +899,7 @@
         return `
           <button
             data-cat="${cat}"
-            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
+            class="cat-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
               isActive
                 ? "bg-orange-600 text-white shadow-md"
                 : "bg-slate-100 text-slate-700 hover:bg-orange-50"
@@ -991,9 +982,6 @@
                 ${escapeHTML(v.category)}
               </span>
               <div class="absolute top-3 right-3">${statusBadge}</div>
-              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-orange-950 text-xs font-extrabold shadow-sm">
-                ₹${Number(v.price || 15000).toLocaleString("en-IN")} पासून
-              </span>
             </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -1029,9 +1017,9 @@
       if (!v) return;
 
       document.getElementById("detailCategory").textContent = v.category;
-      document.getElementById("detailPrice").textContent = `₹${Number(v.price || 15000).toLocaleString("en-IN")} पासून`;
       document.getElementById("detailName").textContent = v.name;
       document.getElementById("detailLocation").textContent = `📍 ${v.city}`;
+      document.getElementById("detailFacilities").textContent = v.facilities || "सर्व सुविधा उपलब्ध";
       document.getElementById("detailFacilities").textContent = v.facilities;
 
       const statusBox = document.getElementById("detailDateStatusBox");
@@ -1155,9 +1143,9 @@
       document.getElementById("headerAuthBtnText").textContent = "माझे डॅशबोर्ड";
       document.getElementById("dashVendorName").textContent = v.name;
       document.getElementById("dashPhone").value = v.phone;
-      document.getElementById("dashPrice").value = v.price || 15000;
       document.getElementById("dashYoutube").value = v.youtube || "";
-      document.getElementById("dashFacilities").value = v.facilities;
+      document.getElementById("dashPhotos").value = (v.photos || []).join(", ");
+      document.getElementById("dashFacilities").value = v.facilities || "";
 
       renderDashCalendar();
       renderPendingDues();
@@ -1307,17 +1295,88 @@
       // Vendor Auth Modal
       bindEvent("openVendorAuthBtn", "click", () => {
         if (loggedInVendorId) {
-          if (isAppUnlocked) {
-            openVendorDashboard(loggedInVendorId);
-          } else {
-            document.getElementById("appLockModal").classList.remove("hidden");
-          }
+          openVendorDashboard(loggedInVendorId);
         } else {
           document.getElementById("authTabsBar").classList.remove("hidden");
-          document.getElementById("upiPaymentSection").classList.add("hidden");
-          document.getElementById("otpInputGroup").classList.add("hidden");
           document.getElementById("vendorAuthModal").classList.remove("hidden");
         }
+      });
+
+      bindEvent("closeAuthModalBtn", "click", () => {
+        document.getElementById("vendorAuthModal").classList.add("hidden");
+      });
+
+      bindEvent("tabLoginBtn", "click", () => {
+        document.getElementById("vendorLoginForm").classList.remove("hidden");
+        document.getElementById("vendorRegisterForm").classList.add("hidden");
+        document.getElementById("tabLoginBtn").className = "flex-1 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700 bg-white";
+        document.getElementById("tabRegisterBtn").className = "flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
+      });
+
+      bindEvent("tabRegisterBtn", "click", () => {
+        document.getElementById("vendorRegisterForm").classList.remove("hidden");
+        document.getElementById("vendorLoginForm").classList.add("hidden");
+        document.getElementById("tabRegisterBtn").className = "flex-1 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700 bg-white";
+        document.getElementById("tabLoginBtn").className = "flex-1 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
+      });
+
+      // Direct Mobile + 6-Digit PIN Login
+      bindEvent("vendorLoginForm", "submit", (e) => {
+        e.preventDefault();
+        const mob = document.getElementById("loginMobileInput").value.trim().replace(/\D/g, "").slice(-10);
+        const pin = document.getElementById("loginPinInput").value.trim();
+        const found = vendors.find(v => v.phone.replace(/\D/g, "").slice(-10) === mob && (v.appPin || "123456") === pin);
+
+        if (!found) {
+          showToast("चुकीचा मोबाईल नंबर किंवा ६-अंकी PIN!");
+          return;
+        }
+        if (found.status === "paused") {
+          showToast("तुमचे खाते सध्या तात्पुरते बंद आहे.");
+          return;
+        }
+        loggedInVendorId = found.id;
+        document.getElementById("vendorAuthModal").classList.add("hidden");
+        e.target.reset();
+        openVendorDashboard(found.id);
+        showToast(`स्वागत आहे, ${found.name}!`);
+      });
+
+      // Register Submit (2 Months Free, Instant Live)
+      bindEvent("vendorRegisterForm", "submit", (e) => {
+        e.preventDefault();
+        const district = document.getElementById("regDistrict").value.trim();
+        const taluka = document.getElementById("regTaluka").value.trim();
+        const pin = document.getElementById("regPin").value.trim();
+        if (pin.length !== 6) {
+          showToast("कृपया ६-अंकी PIN सेट करा.");
+          return;
+        }
+
+        const newVendor = {
+          id: Date.now(),
+          status: "active",
+          utr: "FREE-2M",
+          name: document.getElementById("regName").value.trim(),
+          ownerName: document.getElementById("regOwnerName").value.trim(),
+          category: document.getElementById("regCategory").value,
+          city: `${taluka}, जि. ${district}`,
+          phone: document.getElementById("regPhone").value.trim().replace(/\D/g, "").slice(-10),
+          appPin: pin,
+          facilities: "सर्व सुविधा उपलब्ध",
+          youtube: "https://www.youtube.com",
+          photos: [`https://placehold.co/600x400/EA580C/ffffff?text=${encodeURIComponent(document.getElementById("regCategory").value)}`],
+          bookedDates: [],
+          ledger: {}
+        };
+
+        vendors.unshift(newVendor);
+        saveVendors();
+        renderVendors();
+        document.getElementById("vendorAuthModal").classList.add("hidden");
+        e.target.reset();
+        openVendorDashboard(newVendor.id);
+        showToast("अभिनंदन! तुमची २ महिने मोफत नोंदणी पूर्ण होऊन व्यवसाय लाईव्ह झाला आहे!");
       });
 
       bindEvent("closeAuthModalBtn", "click", () => {
@@ -1555,14 +1614,65 @@
         e.preventDefault();
         const newPin = document.getElementById("newAppPinInput").value.trim();
         const v = vendors.find(item => item.id === loggedInVendorId);
-        if (v && newPin.length === 4) {
+        if (v && newPin.length === 6) {
           v.appPin = newPin;
           saveVendors();
           e.target.reset();
-          showToast("नवीन अ‍ॅप PIN सेव्ह झाला!");
+          showToast("नवीन ६-अंकी PIN सेव्ह झाला!");
         } else {
-          showToast("कृपया ४-अंकी PIN टाका.");
+          showToast("कृपया ६-अंकी PIN टाका.");
         }
+      });
+
+      bindEvent("dashProfileForm", "submit", (e) => {
+        e.preventDefault();
+        const v = vendors.find(item => item.id === loggedInVendorId);
+        if (!v) return;
+        v.phone = document.getElementById("dashPhone").value.trim().replace(/\D/g, "").slice(-10);
+        v.youtube = document.getElementById("dashYoutube").value.trim();
+        const rawPhotos = document.getElementById("dashPhotos").value.split(",").map(s => s.trim()).filter(Boolean);
+        if (rawPhotos.length > 0) v.photos = rawPhotos;
+        v.facilities = document.getElementById("dashFacilities").value.trim();
+        saveVendors();
+        renderVendors();
+        showToast("माहिती यशस्वीरित्या सेव्ह केली!");
+      });
+
+      // Private Ledger Modal Controls
+      bindEvent("closeLedgerModalBtn", "click", () => {
+        document.getElementById("ledgerDateModal").classList.add("hidden");
+      });
+
+      bindEvent("ledgerTotal", "input", updateLedgerBalance);
+      bindEvent("ledgerAdvance", "input", updateLedgerBalance);
+
+      bindEvent("sendWaReceiptBtn", "click", () => {
+        const v = vendors.find(item => item.id === loggedInVendorId);
+        if (!v) return;
+        const custName = document.getElementById("ledgerCustName").value.trim() || "ग्राहक";
+        const custPhone = document.getElementById("ledgerCustPhone").value.trim();
+        const eventType = document.getElementById("ledgerEventType").value.trim() || "कार्यक्रम";
+        const total = Number(document.getElementById("ledgerTotal").value) || 0;
+        const adv = Number(document.getElementById("ledgerAdvance").value) || 0;
+        const bal = Math.max(0, total - adv);
+        const msg = encodeURIComponent(
+          `*${v.name} - बुकिंग पावती (Receipt)*\n📅 तारीख: ${selectedLedgerDateKey}\n👤 ग्राहक: ${custName}\n🎉 कार्यक्रम: ${eventType}\n💰 ठरलेली रक्कम: ₹${total}\n✅ जमा अ‍ॅडव्हान्स: ₹${adv}\n⏳ बाकी रक्कम: ₹${bal}\nधन्यवाद!`
+        );
+        window.open(`https://wa.me/${formatWaPhone(custPhone)}?text=${msg}`, "_blank", "noopener,noreferrer");
+      });
+
+      bindEvent("sendWaReminderBtn", "click", () => {
+        const v = vendors.find(item => item.id === loggedInVendorId);
+        if (!v) return;
+        const custName = document.getElementById("ledgerCustName").value.trim() || "ग्राहक";
+        const custPhone = document.getElementById("ledgerCustPhone").value.trim();
+        const total = Number(document.getElementById("ledgerTotal").value) || 0;
+        const adv = Number(document.getElementById("ledgerAdvance").value) || 0;
+        const bal = Math.max(0, total - adv);
+        const msg = encodeURIComponent(
+          `नमस्कार ${custName}, ${v.name} कडून सस्नेह नमस्कार. तुमच्या ${selectedLedgerDateKey} च्या कार्यक्रमाचे (एकूण ₹${total}, अ‍ॅडव्हान्स ₹${adv}) पैकी ₹${bal} बाकी आहेत. कृपया सोयीप्रमाणे जमा करावीत, ही विनंती.`
+        );
+        window.open(`https://wa.me/${formatWaPhone(custPhone)}?text=${msg}`, "_blank", "noopener,noreferrer");
       });
 
       bindEvent("dashProfileForm", "submit", (e) => {
