@@ -853,7 +853,7 @@
             : `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold border border-emerald-200">🟢 उपलब्ध</span>`
           : "";
 
-        const coverPhoto = (v.photos && v.photos[0]) || CATEGORY_IMAGES[v.category] || "https://placehold.co/600x400/ea580c/ffffff?text=TarikhFix";
+        const coverPhoto = (v.photos && v.photos.filter(Boolean)[0]) || CATEGORY_IMAGES[v.category] || "https://placehold.co/600x400/ea580c/ffffff?text=TarikhFix";
         const waMsg = encodeURIComponent(`नमस्कार ${v.name}, मला ${searchDate ? searchDate + " या तारखेसाठी " : ""}तुमच्या ${v.category} सेवेबद्दल बुकिंग माहिती हवी आहे.`);
 
         return `
@@ -905,7 +905,8 @@
         statusBox.classList.add("hidden");
       }
 
-      const photos = v.photos && v.photos.length ? v.photos : [CATEGORY_IMAGES[v.category] || "https://placehold.co/600x400/ea580c/ffffff?text=TarikhFix"];
+      const validPhotos = (v.photos || []).filter(Boolean);
+      const photos = validPhotos.length ? validPhotos : [CATEGORY_IMAGES[v.category] || "https://placehold.co/600x400/ea580c/ffffff?text=TarikhFix"];
       document.getElementById("detailPhotos").innerHTML = photos.map(url => `
         <img src="${url}" onerror="this.src='https://placehold.co/600x400/ea580c/ffffff?text=Photo'" class="w-full h-28 object-cover rounded-xl border border-slate-200" />
       `).join("");
@@ -966,10 +967,6 @@
       document.getElementById("dashFacilities").value = v.facilities || "";
       document.getElementById("dashNewPin").value = "";
 
-      const p1 = document.getElementById("dashPhotoPreview1");
-      const p2 = document.getElementById("dashPhotoPreview2");
-      if (v.photos && v.photos[0]) { p1.src = v.photos[0]; p1.classList.remove("hidden"); } else { p1.classList.add("hidden"); }
-      if (v.photos && v.photos[1]) { p2.src = v.photos[1]; p2.classList.remove("hidden"); } else { p2.classList.add("hidden"); }
       for (let i = 1; i <= 6; i++) {
         const previewEl = document.getElementById(`dashPhotoPreview${i}`);
         if (previewEl) {
@@ -1343,11 +1340,11 @@
         });
       });
 
-      bindEvent("duesMonthFilter", "change", renderPendingDues);
       bindEvent("closeDashModalBtn", "click", () => {
         document.getElementById("vendorDashboardModal").classList.add("hidden");
         document.getElementById("publicMainView").classList.remove("hidden");
       });
+
       bindEvent("vendorLogoutBtn", "click", () => {
         loggedInVendorId = null;
         document.getElementById("headerAuthBtnText").textContent = "व्यावसायिक लॉगिन";
@@ -1358,23 +1355,45 @@
 
       bindEvent("dashPrevMonth", "click", () => { dashMonth--; if (dashMonth < 0) { dashMonth = 11; dashYear--; } renderDashCalendar(); });
       bindEvent("dashNextMonth", "click", () => { dashMonth++; if (dashMonth > 11) { dashMonth = 0; dashYear++; } renderDashCalendar(); });
+      bindEvent("duesMonthFilter", "change", renderPendingDues);
 
-      // Photo Uploads (6 Photos)
+      // Photo Uploads (6 Photos) with automatic compression for fast cloud sync
       ["1", "2", "3", "4", "5", "6"].forEach(num => {
         bindEvent(`dashPhotoFile${num}`, "change", (e) => {
           const file = e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            const v = vendors.find(item => item.id === loggedInVendorId);
-            if (!v) return;
-            if (!v.photos) v.photos = [];
-            v.photos[Number(num) - 1] = ev.target.result;
-            const prev = document.getElementById(`dashPhotoPreview${num}`);
-            prev.src = ev.target.result;
-            prev.classList.remove("hidden");
-            saveVendorToCloud(v);
-            showToast(`फोटो ${num} अपलोड झाला!`);
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const maxDim = 800;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+              const v = vendors.find(item => item.id === loggedInVendorId);
+              if (!v) return;
+              if (!v.photos) v.photos = [];
+              v.photos[Number(num) - 1] = compressedDataUrl;
+
+              const prev = document.getElementById(`dashPhotoPreview${num}`);
+              prev.src = compressedDataUrl;
+              prev.classList.remove("hidden");
+
+              saveVendorToCloud(v);
+              renderVendors();
+              showToast(`फोटो ${num} अपलोड झाला!`);
+            };
+            img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
         });
@@ -1468,12 +1487,6 @@
         document.getElementById("adminPendingSection").classList.add("hidden");
         document.getElementById("adminTabUsersBtn").className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white";
         document.getElementById("adminTabPendingBtn").className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700";
-      });
-      bindEvent("adminTabUsersBtn", "click", () => {
-        document.getElementById("adminUsersSection").classList.remove("hidden");
-        document.getElementById("adminPendingSection").classList.add("hidden");
-        document.getElementById("adminTabUsersBtn").className = "flex-1 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700";
-        document.getElementById("adminTabPendingBtn").className = "flex-1 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
       });
       bindEvent("adminLoginSubmitBtn", "click", () => {
         const id = document.getElementById("adminIdInput").value.trim();
