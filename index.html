@@ -216,13 +216,21 @@
             id="searchTextInput"
             type="text"
             placeholder="उदा. नाशिक, मालेगाव, धुळे, जळगाव, पुणे किंवा बँडचे नाव..."
-            class="w-full px-3.5 py-2.5 bg-white border border-amber-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            class="w-full px-3.5 py-2.5 bg-white border border-amber-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
           />
         </div>
       </div>
 
-      <!-- Category Pills -->
-      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pt-1"></div>
+      <!-- Category Dropdown (Clean & Uncongested) -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+        <label for="categorySelect" class="block text-xs font-extrabold text-slate-700 mb-1.5 flex items-center gap-1.5">
+          <span>📂</span> सेवा प्रकार (Category) निवडा
+        </label>
+        <select
+          id="categorySelect"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        ></select>
+      </div>
     </section>
 
     <!-- Results Summary Bar -->
@@ -755,35 +763,7 @@
 
   <script>
     // ==========================================
-    // 0. FIREBASE INITIALIZATION
-    // ==========================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyCPe8fOO4YUlZnfeOrYTlbOQdGa7gHFBSI",
-      authDomain: "tarikhfix.firebaseapp.com",
-      projectId: "tarikhfix",
-      storageBucket: "tarikhfix.firebasestorage.app",
-      messagingSenderId: "288389046735",
-      appId: "1:288389046735:web:7cfab00e0065d75b6772ba"
-    };
-
-    let db = null;
-    let auth = null;
-    let confirmationResultGlobal = null;
-
-    try {
-      if (typeof firebase !== "undefined") {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        db = firebase.firestore();
-        auth = firebase.auth();
-      }
-    } catch (err) {
-      console.warn("Firebase init fallback:", err);
-    }
-
-    // ==========================================
-    // 1. CONSTANTS & INITIAL DATA
+    // 1. CATEGORIES, STATE & DEFAULT DATA
     // ==========================================
     const CATEGORIES = [
       "All", "Band", "DJ", "Sound System", "Mandap", "Dhol-Tasha",
@@ -802,26 +782,26 @@
         name: "जय मल्हार शाही ब्रास बँड",
         category: "Band",
         city: "मालेगाव, जि. नाशिक",
-        phone: "9876543210",
+        phone: "9822001122",
         appPin: "123456",
         facilities: "२० लोकांचा शाही बँड, २ जनरेटर, एक्स्ट्रा एलईडी लाईटिंग, पारंपारिक व नवीन गाण्यांचा ताफा.",
         youtube: "https://www.youtube.com",
-        photos: ["https://placehold.co/600x400/EA580C/ffffff?text=Shahi+Brass+Band"],
+        photos: ["https://placehold.co/600x400/9A3412/FEF3C7?text=Shahi+Brass+Band"],
         bookedDates: ["2026-12-14", "2026-12-18"],
         ledger: {}
       },
       {
         id: 2,
         status: "active",
-        name: "रॉयल बीट्स डीजे & साऊंड सिस्टम",
-        category: "Sound System",
+        name: "रॉयल बीट्स डीजे & साऊंड",
+        category: "DJ",
         city: "नाशिक",
         phone: "9822003344",
         appPin: "123456",
-        facilities: "हाय-बेस JBL साऊंड सिस्टम, शार्पी लाईट्स, स्मोक मशीन, कोल्ड फायर व हळद-संगीत स्पेशल सेटअप.",
+        facilities: "हाय-बेस JBL साऊंड सिस्टम, शार्पी लाईट्स, स्मोक मशीन व हळद-संगीत स्पेशल सेटअप.",
         youtube: "https://www.youtube.com",
-        photos: ["https://placehold.co/600x400/1E1B4B/FDE047?text=Royal+Sound+System"],
-        bookedDates: ["2026-12-12", "2026-12-18"],
+        photos: ["https://placehold.co/600x400/1E1B4B/FDE047?text=Royal+DJ+Setup"],
+        bookedDates: ["2026-12-12", "2026-12-20"],
         ledger: {}
       },
       {
@@ -834,43 +814,72 @@
         appPin: "123456",
         facilities: "वॉटरप्रूफ जर्मन हँगर मंडप, फुलांची सजावट, व्हीआयपी स्टेज, कुलर व जनरेटर सुविधा.",
         youtube: "https://www.youtube.com",
-        photos: ["https://placehold.co/600x400/BE123C/ffffff?text=Grand+Mandap+Decor"],
+        photos: ["https://placehold.co/600x400/BE123C/FFFFFF?text=Grand+Mandap+Decor"],
         bookedDates: ["2026-12-15"],
+        ledger: {}
+      },
+      {
+        id: 4,
+        status: "active",
+        name: "शिवगर्जना ढोल-ताशा पथक",
+        category: "Dhol-Tasha",
+        city: "जळगाव",
+        phone: "9822007788",
+        appPin: "123456",
+        facilities: "३० वादकांचे पथक, पारंपारिक भगवे ध्वज, नवरदेवाच्या स्वागतासाठी खास गावरान ठेका.",
+        youtube: "https://www.youtube.com",
+        photos: ["https://placehold.co/600x400/EA580C/FFFFFF?text=Dhol+Tasha+Pathak"],
+        bookedDates: ["2026-12-14"],
+        ledger: {}
+      },
+      {
+        id: 5,
+        status: "active",
+        name: "अन्नपूर्णा आचारी & केटरर्स",
+        category: "Caterers",
+        city: "धुळे",
+        phone: "9822009900",
+        appPin: "123456",
+        facilities: "५०० ते ३००० लोकांचे जेवण, अनुभवी आचारी टीम, बुफे काउंटर, स्वच्छता व चविष्ट मेजवानी.",
+        youtube: "https://www.youtube.com",
+        photos: ["https://placehold.co/600x400/047857/FFFFFF?text=Annapurna+Caterers"],
+        bookedDates: ["2026-12-16"],
+        ledger: {}
+      },
+      {
+        id: 6,
+        status: "active",
+        name: "पिक्सेल आर्ट वेडिंग फोटोग्राफी",
+        category: "Photographer",
+        city: "नाशिक",
+        phone: "9822004455",
+        appPin: "123456",
+        facilities: "कॅंडिड फोटोग्राफी, ड्रोन शूट, सिनेमॅटिक ४K व्हिडिओ, प्री-वेडिंग शूट व तात्काळ अल्बम.",
+        youtube: "https://www.youtube.com",
+        photos: ["https://placehold.co/600x400/0F172A/38BDF8?text=Wedding+Photography"],
+        bookedDates: ["2026-12-18"],
         ledger: {}
       }
     ];
 
-    let vendors = JSON.parse(localStorage.getItem("tarikhfix_v2_vendors")) || DEFAULT_VENDORS;
+    let vendors = JSON.parse(localStorage.getItem("tarikhfix_vendors")) || DEFAULT_VENDORS;
     let activeCategory = "All";
     let searchDate = "";
     let searchText = "";
     let loggedInVendorId = null;
     let dashYear = 2026;
-    let dashMonth = 11;
+    let dashMonth = 11; // Dec 2026
     let selectedLedgerDateKey = "";
     let deferredInstallPrompt = null;
 
-    // ==========================================
-    // 2. INITIALIZATION
-    // ==========================================
+    function saveVendors() {
+      localStorage.setItem("tarikhfix_vendors", JSON.stringify(vendors));
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       renderCategoryTabs();
       renderVendors();
       setupEventListeners();
-
-      if (db) {
-        db.collection("vendors").onSnapshot((snapshot) => {
-          if (!snapshot.empty) {
-            const cloudVendors = [];
-            snapshot.forEach(doc => cloudVendors.push(doc.data()));
-            if (cloudVendors.length > 0) {
-              vendors = cloudVendors;
-              localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
-              renderVendors();
-            }
-          }
-        }, () => {});
-      }
     });
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -880,43 +889,17 @@
       if (banner) banner.classList.remove("hidden");
     });
 
-    function saveVendors() {
-      localStorage.setItem("tarikhfix_v2_vendors", JSON.stringify(vendors));
-      if (db) {
-        vendors.forEach(v => {
-          db.collection("vendors").doc(String(v.id)).set(v).catch(() => {});
-        });
-      }
-    }
-
     // ==========================================
-    // 3. CATEGORY TABS & VENDOR CARDS
+    // 3. CATEGORY DROPDOWN & VENDOR CARDS
     // ==========================================
     function renderCategoryTabs() {
-      const container = document.getElementById("categoryTabs");
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat === activeCategory;
-        return `
-          <button
-            data-cat="${cat}"
-            class="cat-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
-              isActive
-                ? "bg-orange-600 text-white shadow-md"
-                : "bg-slate-100 text-slate-700 hover:bg-orange-50"
-            }"
-          >
-            ${cat === "All" ? "सर्व (All)" : cat}
-          </button>
-        `;
-      }).join("");
-
-      container.querySelectorAll(".cat-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderCategoryTabs();
-          renderVendors();
-        });
-      });
+      const select = document.getElementById("categorySelect");
+      if (!select) return;
+      select.innerHTML = CATEGORIES.map(cat => `
+        <option value="${cat}" ${cat === activeCategory ? "selected" : ""}>
+          ${cat === "All" ? "सर्व सेवा (All Categories)" : cat}
+        </option>
+      `).join("");
     }
 
     function renderVendors() {
@@ -1268,6 +1251,11 @@
     }
 
     function setupEventListeners() {
+      bindEvent("categorySelect", "change", (e) => {
+        activeCategory = e.target.value;
+        renderVendors();
+      });
+
       bindEvent("searchDateInput", "change", (e) => {
         searchDate = e.target.value;
         renderVendors();
@@ -1329,6 +1317,10 @@
 
         if (!found) {
           showToast("चुकीचा मोबाईल नंबर किंवा ६-अंकी PIN!");
+          return;
+        }
+        if (found.status === "pending") {
+          showToast("तुमचे खाते अद्याप Admin कडून Approve झालेले नाही.");
           return;
         }
         if (found.status === "paused") {
@@ -1497,7 +1489,7 @@
         const newVendor = {
           id: Date.now(),
           status: "pending",
-          utr: "",
+          utr: "FREE-2M",
           name: document.getElementById("regName").value.trim(),
           category: document.getElementById("regCategory").value,
           city: document.getElementById("regCity").value.trim(),
@@ -1513,13 +1505,13 @@
 
         vendors.unshift(newVendor);
         saveVendors();
-        pendingRegVendorId = newVendor.id;
+        renderVendors();
+        document.getElementById("vendorAuthModal").classList.add("hidden");
+        e.target.reset();
+        showToast("नोंदणी यशस्वी झाली! Admin अप्रूव्हलनंतर तुमचा व्यवसाय लाईव्ह होईल.");
+      });
 
-        document.getElementById("authTabsBar").classList.add("hidden");
-        document.getElementById("vendorRegisterForm").classList.add("hidden");
-        document.getElementById("upiPaymentSection").classList.remove("hidden");
-
-        const qrBox = document.getElementById("upiQrBox");
+      bindEvent("closeAuthModalBtn", "click", () => {
         qrBox.innerHTML = "";
         new QRCode(qrBox, {
           text: "upi://pay?pa=7057163216@upi&pn=TarikhFix&am=999&cu=INR",
