@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <title>TarikhFix (तारीख फिक्स) - शुभकार्याची तारीख फिक्स!</title>
 
   <!-- Tailwind CSS CDN -->
@@ -372,24 +374,24 @@
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-        <!-- Login Form -->
-        <form id="vendorLoginForm" class="space-y-3.5">
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
-            <strong>डेमो लॉगिन:</strong> ID: <code>malhar</code> | पासवर्ड: <code>••••••</code>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Login ID</label>
-            <input id="loginIdInput" type="text" required placeholder="उदा. malhar" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-            <div class="relative">
-              <input id="loginPassInput" type="password" required placeholder="••••••" class="w-full px-3.5 py-2.5 pr-10 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-              <button type="button" onclick="togglePasswordVisibility('loginPassInput', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-sm" aria-label="Show or hide password">👁️</button>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp नंबर *</label>
+              <input id="regPhone" type="tel" required placeholder="9822001122" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">सुरुवातीची किंमत (₹) *</label>
+              <input id="regPrice" type="number" required placeholder="15000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-md transition">
-            लॉगिन करा
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">YouTube व्हिडिओ लिंक (ऐच्छिक)</label>
+            <input id="regYoutube" type="url" placeholder="https://youtube.com/..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">उपलब्ध सुविधा व एक्स्ट्रा टीम *</label>
+            <textarea id="regFacilities" rows="2" required placeholder="उदा. २० लोकांचा बँड, २ जनरेटर, एक्स्ट्रा लाईटिंग..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+            पुढे जा (₹९९९ पेमेंट)
           </button>
         </form>
 
@@ -609,33 +611,14 @@
               <input id="ledgerCustName" type="text" placeholder="उदा. संतोष पाटील" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-              <div class="relative">
-                <input id="regPass" type="password" required placeholder="••••••" class="w-full px-3 py-2 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                <button type="button" onclick="togglePasswordVisibility('regPass', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-xs" aria-label="Show or hide password">👁️</button>
-              </div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ग्राहकाचा मोबाईल</label>
+              <input id="ledgerCustPhone" type="tel" placeholder="9822001122" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
           </div>
-      <!-- PIN Gate -->
-      <div id="masterPinGate" class="p-6 space-y-4 text-center">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-2xl mx-auto">🔐</div>
-        <div>
-          <h4 class="font-bold text-base text-slate-900">Super Admin प्रवेश</h4>
-          <p class="text-xs text-slate-500 mt-1">सुरक्षेसाठी तुमचा गुप्त Admin PIN टाका</p>
-        </div>
-        <div class="max-w-xs mx-auto space-y-2.5">
-          <div class="relative">
-            <input id="masterPinInput" type="password" inputmode="numeric" placeholder="••••••" class="w-full px-4 py-2.5 pr-10 bg-slate-50 border border-slate-200 rounded-xl text-center text-sm font-bold tracking-widest" />
-            <button type="button" onclick="togglePasswordVisibility('masterPinInput', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-sm" aria-label="Show or hide PIN">👁️</button>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">कार्यक्रमाचा प्रकार</label>
+            <input id="ledgerEventType" type="text" placeholder="उदा. लग्न वरात / हळद" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
           </div>
-          <button id="unlockMasterBtn" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm transition">
-            अनलॉक करा
-          </button>
-          <button id="demoMasterBtn" class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs transition">
-            ⚡ १-क्लिक डेमो प्रवेश (Demo Access)
-          </button>
-        </div>
-      </div>
 
           <div class="grid grid-cols-3 gap-2">
             <div>
@@ -657,6 +640,25 @@
           डायरीत सेव्ह करा
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== 10. PWA INSTALL POPUP ==================== -->
+  <div id="pwaInstallBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40 hidden bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl border border-amber-400/50 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="./logo.png" onerror="this.style.display='none'" alt="TarikhFix" class="w-10 h-10 rounded-xl bg-white p-0.5 shrink-0 object-contain" />
+      <div class="min-w-0">
+        <p class="font-extrabold text-xs sm:text-sm text-amber-300 truncate">TarikhFix अ‍ॅप इन्स्टॉल करा</p>
+        <p class="text-[11px] text-slate-300 truncate">मोबाईलवर जलद आणि सोप्या वापरासाठी</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="pwaInstallBtn" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-xs shadow-md active:scale-95 transition">
+        Install
+      </button>
+      <button id="pwaDismissBtn" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold flex items-center justify-center">
+        ✕
+      </button>
     </div>
   </div>
 
@@ -827,6 +829,7 @@
     let dashYear = 2026;
     let dashMonth = 11; // Dec 2026
     let selectedLedgerDateKey = "";
+    let deferredInstallPrompt = null;
 
     // ==========================================
     // 2. INITIALIZATION & PWA REGISTRATION
@@ -868,6 +871,18 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const banner = document.getElementById("pwaInstallBanner");
+        if (banner) banner.classList.remove("hidden");
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        const banner = document.getElementById("pwaInstallBanner");
+        if (banner) banner.classList.add("hidden");
+        showToast("TarikhFix अ‍ॅप यशस्वीरित्या इन्स्टॉल झाले!");
+      });
     }
 
     function saveVendors() {
@@ -1336,6 +1351,7 @@
           return;
         }
 
+        confirmationResultGlobal = null;
         // Try Firebase Real SMS OTP, fallback to Demo OTP if Spark/reCAPTCHA unavailable
         if (auth) {
           try {
@@ -1348,11 +1364,12 @@
             return;
           } catch (err) {
             console.warn("Firebase OTP fallback:", err);
+            confirmationResultGlobal = null;
           }
         }
 
         document.getElementById("otpInputGroup").classList.remove("hidden");
-        showToast("तुमच्या मोबाईलवर OTP पाठवला आहे! (डेमो OTP: 1234)");
+        showToast("OTP पाठवला आहे! (डेमो OTP: 1234)");
       });
 
       // Verify OTP -> Open App Lock
@@ -1478,10 +1495,12 @@
       });
 
       bindEvent("unlockMasterBtn", "click", () => {
-        if (document.getElementById("masterPinInput").value.trim() === "171998") {
+        const adminId = document.getElementById("masterAdminIdInput").value.trim();
+        const pin = document.getElementById("masterPinInput").value.trim();
+        if (adminId === "7057163216" && pin === "171998") {
           unlockMaster();
         } else {
-          showToast("चुकीचा PIN! कृपया बरोबर PIN टाका.");
+          showToast("चुकीचा Admin ID किंवा PIN!");
         }
       });
       bindEvent("demoMasterBtn", "click", unlockMaster);
@@ -1595,6 +1614,21 @@
         renderPendingDues();
         renderVendors();
         showToast("डायरी अपडेट केली!");
+      });
+
+      // PWA Install Banner Controls
+      bindEvent("pwaInstallBtn", "click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          document.getElementById("pwaInstallBanner").classList.add("hidden");
+        }
+        deferredInstallPrompt = null;
+      });
+
+      bindEvent("pwaDismissBtn", "click", () => {
+        document.getElementById("pwaInstallBanner").classList.add("hidden");
       });
     }
 
