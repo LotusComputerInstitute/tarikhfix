@@ -190,6 +190,23 @@
           <h4 class="font-bold text-sm text-slate-800 mb-2">📅 आगामी बुक असलेल्या तारखा</h4>
           <div id="detailBookedDates" class="flex flex-wrap gap-2"></div>
         </div>
+
+        <!-- Public Monthly Availability Calendar -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <button type="button" id="detailPrevMonth" class="w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold text-xs">◀</button>
+            <h4 id="detailCalTitle" class="font-extrabold text-xs sm:text-sm text-slate-900">डिसेंबर 2026 - उपलब्ध तारखा</h4>
+            <button type="button" id="detailNextMonth" class="w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold text-xs">▶</button>
+          </div>
+          <div class="flex items-center justify-center gap-4 text-[11px] font-bold">
+            <span class="text-emerald-700">🟢 उपलब्ध (Available)</span>
+            <span class="text-rose-700">🔴 बुक (Booked)</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500">
+            <div>रवि</div><div>सोम</div><div>मंगळ</div><div>बुध</div><div>गुरु</div><div>शुक्र</div><div>शनि</div>
+          </div>
+          <div id="detailCalGrid" class="grid grid-cols-7 gap-1"></div>
+        </div>
       </div>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-col sm:flex-row gap-2.5">
@@ -501,18 +518,18 @@
           <input id="adminIdInput" type="text" placeholder="Admin ID टाका" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Admin PIN *</label>
-          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+      <div id="adminContentBox" class="hidden p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Admin Category Filter -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+          <label for="adminCategoryFilter" class="text-xs font-bold text-slate-700 shrink-0">📂 कॅटेगरी निवडा:</label>
+          <select id="adminCategoryFilter" class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800">
+            <option value="All">सर्व कॅटेगरीज (All)</option>
+          </select>
         </div>
-        <button id="adminLoginSubmitBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-          Admin लॉगिन करा
-        </button>
-      </div>
 
-      <div id="adminContentBox" class="hidden p-5 overflow-y-auto space-y-5 flex-1">
         <div class="flex border-b border-slate-200">
-          <button id="adminTabPendingBtn" class="flex-1 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700">⏳ नवीन नोंदणी</button>
-          <button id="adminTabUsersBtn" class="flex-1 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500">👥 नोंदणीकृत युजर्स</button>
+          <button id="adminTabPendingBtn" class="flex-1 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700">⏳ नवीन नोंदणी (<span id="adminPendingCount">0</span>)</button>
+          <button id="adminTabUsersBtn" class="flex-1 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500">👥 नोंदणीकृत युजर्स (<span id="adminUsersCount">0</span>)</button>
         </div>
         <div id="adminPendingSection" class="space-y-2.5">
           <div id="adminPendingList" class="space-y-3"></div>
@@ -647,6 +664,9 @@
     let loggedInVendorId = null;
     let dashYear = 2026;
     let dashMonth = 11;
+    let detailVendorId = null;
+    let detailYear = 2026;
+    let detailMonth = 11;
     let selectedDiaryDate = "";
     let deferredPrompt = null;
 
@@ -673,6 +693,9 @@
             if (loggedInVendorId) {
               renderDashCalendar();
               renderPendingDues();
+            }
+            if (!document.getElementById("adminContentBox").classList.contains("hidden")) {
+              renderAdminLists();
             }
           } else {
             saveVendors();
@@ -808,6 +831,7 @@
     window.openVendorDetail = function (vendorId) {
       const v = vendors.find(item => item.id === vendorId);
       if (!v) return;
+      detailVendorId = vendorId;
 
       document.getElementById("detailCategory").textContent = CATEGORY_LABELS[v.category] || v.category;
       document.getElementById("detailName").textContent = v.name;
@@ -841,8 +865,34 @@
       document.getElementById("detailYoutubeBtn").href = v.youtube || "https://www.youtube.com";
       const waMsg = encodeURIComponent(`नमस्कार ${v.name}, मला तुमच्या ${v.category} सेवेबद्दल बुकिंग करायची आहे.`);
       document.getElementById("detailWhatsappBtn").href = `https://wa.me/91${v.phone}?text=${waMsg}`;
+      renderDetailCalendar();
       document.getElementById("vendorDetailModal").classList.remove("hidden");
     };
+
+    function renderDetailCalendar() {
+      const v = vendors.find(item => item.id === detailVendorId);
+      if (!v) return;
+      document.getElementById("detailCalTitle").textContent = `${MARATHI_MONTHS[detailMonth]} ${detailYear} - उपलब्ध तारखा`;
+      const grid = document.getElementById("detailCalGrid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(detailYear, detailMonth, 1).getDay();
+      const daysInMonth = new Date(detailYear, detailMonth + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = `${detailYear}-${String(detailMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isBooked = (v.bookedDates || []).includes(dateKey);
+        const cell = document.createElement("div");
+        cell.className = `py-1.5 rounded-lg text-center text-[11px] font-bold border ${
+          isBooked
+            ? "bg-rose-100 border-rose-300 text-rose-800"
+            : "bg-emerald-100 border-emerald-300 text-emerald-900"
+        }`;
+        cell.textContent = day;
+        grid.appendChild(cell);
+      }
+    }
 
     // ==========================================
     // 5. VENDOR DASHBOARD & DIARY
@@ -1024,12 +1074,24 @@
     // ==========================================
     // 6. MASTER ADMIN PANEL
     // ==========================================
+    function populateAdminCategoryFilter() {
+      const sel = document.getElementById("adminCategoryFilter");
+      if (!sel) return;
+      const currentVal = sel.value || "All";
+      sel.innerHTML = CATEGORIES.map(cat => `<option value="${cat}" ${cat === currentVal ? "selected" : ""}>${CATEGORY_LABELS[cat] || cat}</option>`).join("");
+    }
+
     function renderAdminLists() {
+      populateAdminCategoryFilter();
+      const catFilter = document.getElementById("adminCategoryFilter")?.value || "All";
       const pendingEl = document.getElementById("adminPendingList");
       const liveEl = document.getElementById("adminLiveList");
 
-      const pending = vendors.filter(v => v.status === "pending");
-      const registered = vendors.filter(v => v.status !== "pending");
+      const pending = vendors.filter(v => v.status === "pending" && (catFilter === "All" || v.category === catFilter));
+      const registered = vendors.filter(v => v.status !== "pending" && (catFilter === "All" || v.category === catFilter));
+
+      document.getElementById("adminPendingCount").textContent = pending.length;
+      document.getElementById("adminUsersCount").textContent = registered.length;
 
       pendingEl.innerHTML = pending.length === 0
         ? `<p class="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl text-center">कोणतीही नवीन नोंदणी प्रलंबित नाही.</p>`
@@ -1127,6 +1189,8 @@
       });
 
       bindEvent("closeDetailModalBtn", "click", () => document.getElementById("vendorDetailModal").classList.add("hidden"));
+      bindEvent("detailPrevMonth", "click", () => { detailMonth--; if (detailMonth < 0) { detailMonth = 11; detailYear--; } renderDetailCalendar(); });
+      bindEvent("detailNextMonth", "click", () => { detailMonth++; if (detailMonth > 11) { detailMonth = 0; detailYear++; } renderDetailCalendar(); });
       bindEvent("openVendorAuthBtn", "click", () => {
         if (loggedInVendorId) openVendorDashboard(loggedInVendorId);
         else document.getElementById("vendorAuthModal").classList.remove("hidden");
@@ -1325,6 +1389,7 @@
       // Admin Modal
       bindEvent("openAdminBtn", "click", () => document.getElementById("adminModal").classList.remove("hidden"));
       bindEvent("closeAdminModalBtn", "click", () => document.getElementById("adminModal").classList.add("hidden"));
+      bindEvent("adminCategoryFilter", "change", renderAdminLists);
       bindEvent("adminTabPendingBtn", "click", () => {
         document.getElementById("adminPendingSection").classList.remove("hidden");
         document.getElementById("adminUsersSection").classList.add("hidden");
