@@ -213,6 +213,9 @@
         <a id="detailYoutubeBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm text-center shadow-md transition flex items-center justify-center gap-2">
           <span>▶️</span> YouTube व्हिडिओ पहा
         </a>
+        <a id="detailCallBtn" href="#" class="flex-1 py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm text-center shadow-md transition flex items-center justify-center gap-2">
+          <span>📞</span> थेट कॉल करा
+        </a>
         <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm text-center shadow-md transition flex items-center justify-center gap-2">
           <span>💬</span> WhatsApp वर बुकिंग करा
         </a>
@@ -913,11 +916,13 @@
               <div class="space-y-1">
                 <h3 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(v.name)}</h3>
                 <p class="text-xs font-semibold text-orange-700">📍 ${escapeHTML(v.city)}</p>
+                <p class="text-xs font-bold text-slate-700">👤 ${escapeHTML(v.ownerName || "-")} • 📞 ${escapeHTML(v.phone)}</p>
                 <p class="text-xs text-slate-600 line-clamp-2">${escapeHTML(v.facilities || "उत्तम व विश्वसनीय सेवा")}</p>
               </div>
-              <div class="pt-2 flex items-center gap-2">
-                <button onclick="openVendorDetail(${v.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs transition">सविस्तर पहा</button>
-                <a href="https://wa.me/91${v.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow-sm transition">💬 WhatsApp</a>
+              <div class="pt-2 flex items-center gap-1.5">
+                <button onclick="openVendorDetail(${v.id})" class="flex-1 py-2.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs transition">सविस्तर पहा</button>
+                <a href="tel:+91${v.phone}" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-sm transition">📞 कॉल</a>
+                <a href="https://wa.me/91${v.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow-sm transition">💬 WhatsApp</a>
               </div>
             </div>
           </article>
@@ -961,6 +966,11 @@
         : `<span class="text-xs text-emerald-700 font-semibold">सध्या सर्व तारखा उपलब्ध आहेत!</span>`;
 
       document.getElementById("detailYoutubeBtn").href = v.youtube || "https://www.youtube.com";
+      const callBtn = document.getElementById("detailCallBtn");
+      if (callBtn) {
+        callBtn.href = `tel:+91${v.phone}`;
+        callBtn.innerHTML = `<span>📞</span> कॉल करा (${escapeHTML(v.phone)})`;
+      }
       const waMsg = encodeURIComponent(`नमस्कार ${v.name}, मला तुमच्या ${v.category} सेवेबद्दल बुकिंग करायची आहे.`);
       document.getElementById("detailWhatsappBtn").href = `https://wa.me/91${v.phone}?text=${waMsg}`;
       renderDetailCalendar();
