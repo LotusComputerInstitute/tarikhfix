@@ -319,7 +319,6 @@
         </form>
 
         <!-- Registration Success Screen -->
-        <!-- Registration Success Screen -->
         <div id="regSuccessBox" class="hidden text-center space-y-3.5 py-2">
           <div class="text-4xl">🎉</div>
           <h4 class="font-extrabold text-lg text-emerald-700">नोंदणी यशस्वी झाली!</h4>
@@ -546,7 +545,7 @@
         <div class="w-10 h-10 rounded-xl bg-orange-600 flex items-center justify-center text-lg shadow">🛡️</div>
         <div>
           <h3 class="font-extrabold text-base sm:text-lg">Master Admin डॅशबोर्ड</h3>
-          <p class="text-xs text-slate-300">नवीन नोंदणी Approve, Block/Unblock व युजर माहिती बदला</p>
+          <p class="text-xs text-slate-300">नवीन नोंदणी Approve/Reject, Block/Unblock व Delete</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -577,26 +576,26 @@
     </div>
 
     <!-- Admin Dashboard Content -->
-    <div id="adminContentBox" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 max-w-5xl w-full mx-auto">
+    <div id="adminContentBox" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 max-w-5xl w-full mx-auto">
       <!-- Stats Row -->
       <div class="grid grid-cols-3 gap-3">
-        <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm text-center">
+        <div class="bg-white rounded-2xl p-3 border border-amber-200 shadow-sm text-center">
           <p class="text-[11px] font-bold text-amber-700">प्रलंबित (Pending)</p>
           <p id="statPending" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-0.5">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 shadow-sm text-center">
+        <div class="bg-white rounded-2xl p-3 border border-emerald-200 shadow-sm text-center">
           <p class="text-[11px] font-bold text-emerald-700">सक्रिय (Active)</p>
           <p id="statActive" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-0.5">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-3.5 border border-rose-200 shadow-sm text-center">
+        <div class="bg-white rounded-2xl p-3 border border-rose-200 shadow-sm text-center">
           <p class="text-[11px] font-bold text-rose-700">ब्लॉक (Blocked)</p>
           <p id="statBlocked" class="text-xl sm:text-2xl font-extrabold text-rose-900 mt-0.5">0</p>
         </div>
       </div>
 
       <!-- Filter & Tabs -->
-      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex border-b sm:border-b-0 border-slate-200 gap-2">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex gap-2">
           <button id="adminTabPendingBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white">⏳ नवीन नोंदणी (<span id="adminPendingCount">0</span>)</button>
           <button id="adminTabUsersBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700">👥 नोंदणीकृत युजर्स (<span id="adminUsersCount">0</span>)</button>
         </div>
@@ -605,11 +604,12 @@
         </select>
       </div>
 
-      <div id="adminPendingSection" class="space-y-3">
-        <div id="adminPendingList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <!-- Clean Single-Line List Containers -->
+      <div id="adminPendingSection" class="space-y-2">
+        <div id="adminPendingList" class="flex flex-col gap-2"></div>
       </div>
-      <div id="adminUsersSection" class="hidden space-y-3">
-        <div id="adminLiveList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div id="adminUsersSection" class="hidden space-y-2">
+        <div id="adminLiveList" class="flex flex-col gap-2"></div>
       </div>
     </div>
   </div>
@@ -1226,7 +1226,7 @@
     };
 
     // ==========================================
-    // 6. MASTER ADMIN PANEL
+    // 6. MASTER ADMIN PANEL (CLEAN SINGLE-LINE LIST)
     // ==========================================
     function populateAdminCategoryFilter() {
       const sel = document.getElementById("adminCategoryFilter");
@@ -1251,46 +1251,44 @@
       document.getElementById("statBlocked").textContent = vendors.filter(v => v.status !== "pending" && v.blocked).length;
 
       pendingEl.innerHTML = pending.length === 0
-        ? `<p class="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl text-center">कोणतीही नवीन नोंदणी प्रलंबित नाही.</p>`
+        ? `<p class="text-xs text-slate-500 bg-white p-5 rounded-xl border border-slate-200 text-center">कोणतीही नवीन नोंदणी प्रलंबित नाही.</p>`
         : pending.map(v => `
-          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="font-extrabold text-sm text-slate-900">${escapeHTML(v.name)}</p>
-                <p class="text-xs text-slate-700">👤 ${escapeHTML(v.ownerName || "-")} • 📂 ${escapeHTML(CATEGORY_LABELS[v.category] || v.category)}</p>
-                <p class="text-xs text-slate-600">📞 ${escapeHTML(v.phone)} • 📍 ${escapeHTML(v.city)}</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-bold">₹499 Pending</span>
+          <div class="px-4 py-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 text-xs">
+              <span class="font-extrabold text-sm text-slate-900">${escapeHTML(v.name)}</span>
+              <span class="text-slate-600">👤 ${escapeHTML(v.ownerName || "-")}</span>
+              <span class="text-slate-700 font-semibold">📞 ${escapeHTML(v.phone)}</span>
+              <span class="text-slate-600">📍 ${escapeHTML(v.city)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-amber-200 text-[11px] font-bold text-amber-900">${escapeHTML(CATEGORY_LABELS[v.category] || v.category)}</span>
             </div>
-            <button onclick="approveVendor(${v.id})" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Approve करा (₹499 जमा) ✓</button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="approveVendor(${v.id})" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✓ Approve</button>
+              <button onclick="deleteVendor(${v.id}, true)" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">✕ Reject</button>
+            </div>
           </div>
         `).join("");
 
       liveEl.innerHTML = registered.length === 0
-        ? `<p class="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl text-center">कोणताही नोंदणीकृत व्यावसायिक नाही.</p>`
+        ? `<p class="text-xs text-slate-500 bg-white p-5 rounded-xl border border-slate-200 text-center">कोणताही नोंदणीकृत व्यावसायिक नाही.</p>`
         : registered.map(v => `
-          <div class="p-3.5 rounded-2xl bg-white border ${v.blocked ? "border-rose-300 bg-rose-50/40" : "border-slate-200"} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="font-extrabold text-sm text-slate-900">${escapeHTML(v.name)}</p>
-                <p class="text-xs text-slate-600">👤 ${escapeHTML(v.ownerName || "-")} • 📂 ${escapeHTML(CATEGORY_LABELS[v.category] || v.category)}</p>
-                <p class="text-xs text-slate-600">📞 ${escapeHTML(v.phone)} • 📍 ${escapeHTML(v.city)}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">🔑 PIN: <span class="font-bold text-slate-800">${escapeHTML(v.pin)}</span></p>
-              </div>
+          <div class="px-4 py-3 rounded-xl bg-white border ${v.blocked ? "border-rose-300 bg-rose-50/40" : "border-slate-200"} flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 text-xs">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${v.blocked ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}">
                 ${v.blocked ? "Blocked" : "Active"}
               </span>
+              <span class="font-extrabold text-sm text-slate-900">${escapeHTML(v.name)}</span>
+              <span class="text-slate-600">👤 ${escapeHTML(v.ownerName || "-")}</span>
+              <span class="text-slate-700 font-semibold">📞 ${escapeHTML(v.phone)}</span>
+              <span class="text-slate-600">📍 ${escapeHTML(v.city)}</span>
+              <span class="text-slate-500">🔑 <b>${escapeHTML(v.pin)}</b></span>
             </div>
-            <div class="flex gap-2">
-              <button onclick="toggleBlockVendor(${v.id})" class="flex-1 py-1.5 rounded-xl text-xs font-bold ${v.blocked ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="toggleBlockVendor(${v.id})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${v.blocked ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-rose-100 hover:bg-rose-200 text-rose-800"}">
                 ${v.blocked ? "Unblock" : "Block"}
               </button>
-              <button onclick="openAdminEditVendor(${v.id})" class="flex-1 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
-                ✏️ माहिती बदला
-              </button>
-              <button onclick="adminChangeVendorPin(${v.id})" class="flex-1 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">
-                🔑 PIN
-              </button>
+              <button onclick="openAdminEditVendor(${v.id})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">✏️ Edit</button>
+              <button onclick="adminChangeVendorPin(${v.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">🔑 PIN</button>
+              <button onclick="deleteVendor(${v.id}, false)" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">🗑️ Delete</button>
             </div>
           </div>
         `).join("");
@@ -1342,6 +1340,24 @@
         renderAdminLists();
         showToast(`${v.name} चा PIN बदलला!`);
       }
+    };
+
+    window.deleteVendor = function (vendorId, isPending) {
+      const v = vendors.find(item => item.id === vendorId);
+      if (!v) return;
+      const msg = isPending
+        ? `"${v.name}" ची नोंदणी Reject करून कायमची Delete करायची का?`
+        : `"${v.name}" चे खाते कायमचे Delete करायचे का?`;
+      if (!confirm(msg)) return;
+
+      vendors = vendors.filter(item => item.id !== vendorId);
+      localStorage.setItem("tarikhfix_vendors", JSON.stringify(vendors));
+      if (db) {
+        db.collection("vendors").doc(String(vendorId)).delete().catch(e => console.warn("Cloud delete error:", e));
+      }
+      renderAdminLists();
+      renderVendors();
+      showToast(isPending ? `${v.name} ची नोंदणी Reject केली!` : `${v.name} ला कायमचे Delete केले!`);
     };
 
     // ==========================================
@@ -1431,7 +1447,6 @@
         vendors.unshift(newVendor);
         saveVendorToCloud(newVendor);
 
-        // Form lapva aani Success screen dakhva
         document.getElementById("vendorRegisterForm").classList.add("hidden");
         document.getElementById("regSuccessBox").classList.remove("hidden");
         const waText = encodeURIComponent(`नमस्कार, मी ${newVendor.name} (${newVendor.phone}) ची TarikhFix वर नोंदणी केली आहे. कृपया माझे खाते Approve करा.`);
