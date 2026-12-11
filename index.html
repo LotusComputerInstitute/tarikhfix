@@ -2,15 +2,15 @@
 <html lang="mr">
 <head>
   <title>TarikhFix - Band, Mandap, DJ, Sound & Event Vendor Booking</title>
-<meta name="description" content="TarikhFix var Band, Mandap, DJ, Sound System, Photographer, Orchestra aani Caterers chi online booking aani tarikh (availability) check kara. Maharashtra madhil event vendors sathi soppa platform." />
-<meta name="keywords" content="TarikhFix, event vendor booking, band booking, mandap decorator, DJ sound booking, wedding photographer, orchestra, caterers, lagna booking, event management Maharashtra" />
-<meta name="robots" content="index, follow" />
+  <meta name="description" content="TarikhFix var Band, Mandap, DJ, Sound System, Photographer, Orchestra aani Caterers chi online booking aani tarikh (availability) check kara. Maharashtra madhil event vendors sathi soppa platform." />
+  <meta name="keywords" content="TarikhFix, event vendor booking, band booking, mandap decorator, DJ sound booking, wedding photographer, orchestra, caterers, lagna booking, event management Maharashtra" />
+  <meta name="robots" content="index, follow" />
 
-<!-- WhatsApp / Facebook Share Preview (Open Graph) -->
-<meta property="og:title" content="TarikhFix - Event Vendor Booking App" />
-<meta property="og:description" content="Band, Mandap, DJ, Sound System, Photographer aani Caterers chi tarikh aani booking online paha." />
-<meta property="og:url" content="https://tarikhfix.vercel.app/" />
-<meta property="og:type" content="website" />
+  <!-- WhatsApp / Facebook Share Preview (Open Graph) -->
+  <meta property="og:title" content="TarikhFix - Event Vendor Booking App" />
+  <meta property="og:description" content="Band, Mandap, DJ, Sound System, Photographer aani Caterers chi tarikh aani booking online paha." />
+  <meta property="og:url" content="https://tarikhfix.vercel.app/" />
+  <meta property="og:type" content="website" />
   <meta name="google-site-verification" content="xLvOSPikdYG42nhYOGUh2eBrDdwk1Yaqz6oHCm8WZk8" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +20,6 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>TarikhFix (तारीख फिक्स) - शुभकार्याची तारीख फिक्स!</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -318,6 +317,21 @@
             नोंदणी सबमिट करा
           </button>
         </form>
+
+        <!-- Registration Success Screen -->
+        <div id="regSuccessBox" class="hidden text-center space-y-4 py-4">
+          <div class="text-4xl">🎉</div>
+          <h4 class="font-extrabold text-lg text-emerald-700">नोंदणी यशस्वी झाली!</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            तुमची माहिती Admin कडे पाठवली आहे. खाते सुरू करण्यासाठी वार्षिक शुल्क <b>₹४९९</b> जमा करा.
+          </p>
+          <a id="regSuccessWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+            💬 WhatsApp वर मेसेज पाठवा (Approve साठी)
+          </a>
+          <button type="button" id="regSuccessCloseBtn" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+            ठीक आहे (बंद करा)
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1345,6 +1359,7 @@
       bindEvent("tabLoginBtn", "click", () => {
         document.getElementById("vendorLoginForm").classList.remove("hidden");
         document.getElementById("vendorRegisterForm").classList.add("hidden");
+        document.getElementById("regSuccessBox").classList.add("hidden");
         document.getElementById("tabLoginBtn").className = "flex-1 py-3 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700 bg-white";
         document.getElementById("tabRegisterBtn").className = "flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
       });
@@ -1352,6 +1367,7 @@
       bindEvent("tabRegisterBtn", "click", () => {
         document.getElementById("vendorRegisterForm").classList.remove("hidden");
         document.getElementById("vendorLoginForm").classList.add("hidden");
+        document.getElementById("regSuccessBox").classList.add("hidden");
         document.getElementById("tabRegisterBtn").className = "flex-1 py-3 text-xs sm:text-sm font-bold border-b-2 border-orange-600 text-orange-700 bg-white";
         document.getElementById("tabLoginBtn").className = "flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
       });
@@ -1398,9 +1414,19 @@
 
         vendors.unshift(newVendor);
         saveVendorToCloud(newVendor);
-        document.getElementById("vendorAuthModal").classList.add("hidden");
+
+        // Form lapva aani Success screen dakhva
+        document.getElementById("vendorRegisterForm").classList.add("hidden");
+        document.getElementById("regSuccessBox").classList.remove("hidden");
+        const waText = encodeURIComponent(`नमस्कार, मी ${newVendor.name} (${newVendor.phone}) ची TarikhFix वर नोंदणी केली आहे. कृपया माझे खाते Approve करा.`);
+        document.getElementById("regSuccessWaBtn").href = `https://wa.me/917057163216?text=${waText}`;
         e.target.reset();
-        showToast("नोंदणी यशस्वी! ₹४९९ शुल्क जमा करून Admin कडून Approve करून घ्या.");
+        showToast("नोंदणी यशस्वी!");
+      });
+
+      bindEvent("regSuccessCloseBtn", "click", () => {
+        document.getElementById("regSuccessBox").classList.add("hidden");
+        document.getElementById("vendorAuthModal").classList.add("hidden");
       });
 
       // Dashboard Tabs
