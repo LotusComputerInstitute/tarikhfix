@@ -6,6 +6,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#EA580C" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -88,10 +90,23 @@
   <header class="festive-header text-white sticky top-0 z-30 shadow-lg">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
       <!-- Brand -->
-      <div class="flex items-center gap-2 min-w-0">
-        <img src="https://placehold.co/80x80/fbbf24/7c2d12?text=TF" alt="TarikhFix" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-0.5 object-contain shadow-md shrink-0" />
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 shadow-md shrink-0 flex items-center justify-center overflow-hidden border border-amber-200">
+          <img src="./logo.png" alt="TarikhFix Logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-contain" />
+          <svg class="hidden w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="3.5"/>
+            <path d="M8 20C8 15.5817 11.5817 12 16 12H48C52.4183 12 56 15.5817 56 20V25H8V20Z" fill="#EA580C"/>
+            <rect x="18" y="6" width="5" height="10" rx="2.5" fill="#D97706"/>
+            <rect x="41" y="6" width="5" height="10" rx="2.5" fill="#D97706"/>
+            <circle cx="23" cy="39" r="7" stroke="#16A34A" stroke-width="2"/>
+            <text x="23" y="41.5" text-anchor="middle" fill="#15803D" font-size="6.5" font-weight="800" font-family="sans-serif">FIX</text>
+            <path d="M31 37L38 45L53 26" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="min-w-0">
-          <h1 class="font-extrabold text-base sm:text-xl leading-tight truncate text-white tracking-tight">TarikhFix</h1>
+          <h1 class="font-extrabold text-base sm:text-xl leading-tight truncate tracking-tight">
+            <span class="text-white">Tarikh</span><span class="text-amber-300">Fix</span>
+          </h1>
           <p id="lblTagline" class="text-[10px] sm:text-[11px] text-amber-100 truncate">शुभकार्याची तारीख फिक्स!</p>
         </div>
       </div>
@@ -133,14 +148,28 @@
   <main id="publicMainView" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 sm:pt-6 space-y-5">
 
     <!-- Highlighted Catchy Slogan Banner -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-2 border-amber-400/80 px-4 py-4 sm:py-5 text-center shadow-xl">
-      <div class="relative z-10 space-y-1">
-        <h2 class="font-extrabold text-xl sm:text-3xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 drop-shadow">
-          कार्यक्रमाची तारीख ठरली? <span class="text-white underline decoration-amber-400 decoration-2 underline-offset-4">TarikhFix करा!</span>
-        </h2>
-        <p class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">
-          आजच तुमचे बुकिंग निश्चित करा <span class="text-amber-400 mx-1">•</span> <span class="text-amber-300 font-extrabold">TarikhFix</span>
-        </p>
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-2 border-amber-400/80 px-4 py-4 sm:py-5 shadow-xl">
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-center sm:text-left">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center border-2 border-amber-300">
+          <img src="./logo.png" alt="TarikhFix" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-contain" />
+          <svg class="hidden w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="3.5"/>
+            <path d="M8 20C8 15.5817 11.5817 12 16 12H48C52.4183 12 56 15.5817 56 20V25H8V20Z" fill="#EA580C"/>
+            <rect x="18" y="6" width="5" height="10" rx="2.5" fill="#D97706"/>
+            <rect x="41" y="6" width="5" height="10" rx="2.5" fill="#D97706"/>
+            <circle cx="23" cy="39" r="7" stroke="#16A34A" stroke-width="2"/>
+            <text x="23" y="41.5" text-anchor="middle" fill="#15803D" font-size="6.5" font-weight="800" font-family="sans-serif">FIX</text>
+            <path d="M31 37L38 45L53 26" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h2 class="font-extrabold text-xl sm:text-3xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 drop-shadow">
+            कार्यक्रमाची तारीख ठरली? <span class="text-white underline decoration-amber-400 decoration-2 underline-offset-4">TarikhFix करा!</span>
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">
+            आजच तुमचे बुकिंग निश्चित करा <span class="text-amber-400 mx-1">•</span> <span class="text-amber-300 font-extrabold">TarikhFix</span>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -269,9 +298,14 @@
     </section>
 
     <!-- Clean Footer -->
-    <footer class="text-center text-xs text-slate-500 pt-2 pb-4 space-y-1">
+    <footer class="text-center text-xs text-slate-500 pt-2 pb-4 space-y-1.5">
       <p class="font-bold text-slate-700">© 2026 TarikhFix — शुभकार्याची तारीख फिक्स!</p>
       <p>संपर्क व मदतीसाठी: <a href="tel:+917057163216" class="font-bold text-orange-700 underline">+91 7057163216</a></p>
+      <div class="pt-1 border-t border-slate-200/70 max-w-md mx-auto space-y-0.5 text-[11px] text-slate-600">
+        <p>पोर्टलबद्दल तांत्रिक मदतीसाठी (Technical Support):</p>
+        <p class="font-extrabold text-slate-800">Developed by Shree. Ravi Kannor</p>
+        <p>Email: <a href="mailto:lotuspan17@gmail.com" class="font-bold text-blue-700 underline">lotuspan17@gmail.com</a></p>
+      </div>
     </footer>
   </main>
 
@@ -373,10 +407,6 @@
       <div class="p-5 overflow-y-auto space-y-4">
         <!-- Login Form -->
         <form id="vendorLoginForm" class="space-y-4">
-          <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-3 text-xs font-semibold text-orange-950 flex items-center justify-between">
-            <span>⚡ Demo Login:</span>
-            <span>मोबाईल <b>9822001122</b> | PIN <b>123456</b></span>
-          </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1.5">📱 नोंदणीकृत मोबाईल नंबर *</label>
             <input id="loginPhoneInput" type="tel" maxlength="10" required placeholder="१० अंकी मोबाईल नंबर टाका" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition" />
@@ -861,11 +891,8 @@
       </div>
       <div class="p-5 space-y-4">
         <form id="vleLoginForm" class="space-y-3.5">
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] font-semibold text-blue-900">
-            Demo VLE: मोबाईल <b>9876543210</b> | PIN <b>123456</b>
-          </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">VLE मोबाईल नंबर *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">VLE नोंदणीकृत मोबाईल नंबर *</label>
             <input id="vleLoginPhone" type="tel" maxlength="10" required placeholder="१० अंकी मोबाईल नंबर" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold" />
           </div>
           <div>
@@ -878,9 +905,22 @@
         </form>
 
         <form id="vleRegForm" class="hidden space-y-3">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] font-bold text-blue-900 text-center">
+            💻 CSC VLE नोंदणी मोफत आहे (Admin Approval नंतर खाते सक्रिय होईल)
+          </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">VLE पूर्ण नाव *</label>
             <input id="vleRegName" type="text" required placeholder="उदा. अमोल देशमुख" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">CSC ID / सेंटर नाव *</label>
+              <input id="vleRegCscId" type="text" required placeholder="उदा. 123456780012" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">तालुका / जिल्हा *</label>
+              <input id="vleRegCity" type="text" required placeholder="उदा. मालेगाव, नाशिक" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
@@ -888,18 +928,29 @@
               <input id="vleRegPhone" type="tel" maxlength="10" required placeholder="१० अंकी नंबर" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">PIN बनवा *</label>
-              <input id="vleRegPin" type="password" inputmode="numeric" maxlength="6" required placeholder="123456" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">६-अंकी PIN बनवा *</label>
+              <input id="vleRegPin" type="password" inputmode="numeric" maxlength="6" required placeholder="उदा. 123456" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">तालुका / जिल्हा *</label>
-            <input id="vleRegCity" type="text" required placeholder="उदा. मालेगाव, नाशिक" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-          </div>
           <button type="submit" class="btn-anim btn-shine w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow">
-            VLE नोंदणी पूर्ण करा
+            ✅ VLE नोंदणी सबमिट करा
           </button>
         </form>
+
+        <!-- VLE Registration Success Box -->
+        <div id="vleRegSuccessBox" class="hidden text-center space-y-3 py-2">
+          <div class="text-4xl">✅</div>
+          <h4 class="font-extrabold text-base text-blue-800">VLE नोंदणी प्राप्त झाली!</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            तुमची CSC VLE माहिती ॲडमिनकडे पाठवली आहे. खाते त्वरित मंजूर (Approve) करण्यासाठी खालील बटणावर क्लिक करून WhatsApp मेसेज पाठवा:
+          </p>
+          <a id="vleRegWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-anim btn-shine block w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-xs sm:text-sm shadow">
+            💬 ॲडमिनला WhatsApp वर कळवा
+          </a>
+          <button type="button" id="vleRegSuccessCloseBtn" class="btn-anim w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+            बंद करा
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1262,61 +1313,8 @@
       "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"
     ];
 
-    const DEFAULT_VENDORS = [
-      {
-        id: 1,
-        name: "जय मल्हार शाही ब्रास बँड",
-        ownerName: "संतोष पाटील",
-        phone: "9822001122",
-        pin: "123456",
-        city: "मालेगाव, नाशिक",
-        category: "Band",
-        status: "approved",
-        blocked: false,
-        validUntil: Date.now() + 365 * 86400000,
-        profilePhoto: "https://placehold.co/150x150/ea580c/ffffff?text=JM",
-        facilities: "२० लोकांचा शाही बँड, २ जनरेटर, एक्स्ट्रा एलईडी लाईटिंग.",
-        youtube: "https://www.youtube.com",
-        photos: ["https://placehold.co/600x400/b91c1c/fef3c7?text=Shahi+Brass+Band"],
-        bookedDates: ["2026-12-14", "2026-12-18"],
-        ledger: {
-          "2026-12-14": { name: "अमित पाटील", phone: "9822005566", village: "मालेगाव", startPeriod: "सकाळी", startTime: "10:00", endPeriod: "दुपारी", endTime: "03:00", total: 25000, advance: 10000 },
-          "2026-12-18": { name: "सुरेश जाधव", phone: "9822007788", village: "सटाणा", startPeriod: "सायंकाळी", startTime: "06:00", endPeriod: "रात्री", endTime: "10:30", total: 30000, advance: 15000 }
-        },
-        staff: []
-      },
-      {
-        id: 2,
-        name: "रॉयल बीट्स डीजे & साऊंड",
-        ownerName: "राहुल शिंदे",
-        phone: "9822003344",
-        pin: "123456",
-        city: "नाशिक",
-        category: "DJ",
-        status: "approved",
-        blocked: false,
-        validUntil: Date.now() + 365 * 86400000,
-        profilePhoto: "https://placehold.co/150x150/312e81/fde047?text=RB",
-        facilities: "हाय-बेस JBL साऊंड सिस्टीम, शार्पी लाईट्स, स्मोक मशीन.",
-        youtube: "https://www.youtube.com",
-        photos: ["https://placehold.co/600x400/312e81/fde047?text=Royal+DJ+Setup"],
-        bookedDates: ["2026-12-12", "2026-12-20"],
-        ledger: {},
-        staff: []
-      }
-    ];
-
-    const DEFAULT_VLES = [
-      {
-        id: 101,
-        name: "अमोल देशमुख (CSC VLE)",
-        phone: "9876543210",
-        pin: "123456",
-        city: "मालेगाव, नाशिक",
-        points: 0,
-        paid: false
-      }
-    ];
+    const DEFAULT_VENDORS = [];
+    const DEFAULT_VLES = [];
 
     let vendors = JSON.parse(localStorage.getItem("tarikhfix_vendors")) || DEFAULT_VENDORS;
     let vles = JSON.parse(localStorage.getItem("tarikhfix_vles")) || DEFAULT_VLES;
@@ -1395,6 +1393,18 @@
             }
           }
         }, (err) => console.warn("Firestore listener error:", err));
+
+        db.collection("vles").onSnapshot((snapshot) => {
+          if (!snapshot.empty) {
+            const vleCloud = [];
+            snapshot.forEach(doc => vleCloud.push(doc.data()));
+            vles = vleCloud;
+            localStorage.setItem("tarikhfix_vles", JSON.stringify(vles));
+            if (!document.getElementById("adminContentBox").classList.contains("hidden")) {
+              renderAdminLists();
+            }
+          }
+        }, () => {});
       } catch (e) {
         console.warn("Firestore sync error:", e);
       }
@@ -2138,24 +2148,47 @@
           ? `<p class="text-xs text-slate-500 bg-white p-5 rounded-xl border border-slate-200 text-center">कोणताही VLE नोंदणीकृत नाही.</p>`
           : vles.map(vl => {
             const refCount = vendors.filter(v => v.referredByVlePhone === vl.phone && v.status === "approved").length;
+            const isApproved = vl.status === "approved";
             return `
-              <div class="px-4 py-3 rounded-2xl bg-white border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+              <div class="px-4 py-3 rounded-2xl bg-white border ${isApproved ? "border-blue-200" : "border-amber-300 bg-amber-50/60"} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isApproved ? "bg-emerald-100 text-emerald-700" : "bg-amber-200 text-amber-900"}">
+                    ${isApproved ? "Active VLE" : "Pending Approval"}
+                  </span>
                   <span class="font-extrabold text-sm text-slate-900">💻 ${escapeHTML(vl.name)}</span>
+                  ${vl.cscId ? `<span class="text-slate-600 font-bold">🆔 ${escapeHTML(vl.cscId)}</span>` : ""}
                   <span class="font-semibold text-slate-700">📞 ${escapeHTML(vl.phone)}</span>
                   <span class="text-slate-600">📍 ${escapeHTML(vl.city)}</span>
                   <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 font-bold">यशस्वी रेफरल: ${refCount}</span>
                   <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold">पॉईंट्स: ${vl.points || 0}</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-bold ${vl.paid ? "text-emerald-700" : "text-amber-700"}">${vl.paid ? "✅ Paid" : "⏳ Pending"}</span>
-                  <button type="button" onclick="markVlePaid('${vl.phone}')" class="btn-anim px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold">₹ Paid करा</button>
+                  ${!isApproved ? `<button type="button" onclick="approveVle('${vl.phone}')" class="btn-anim px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold">✓ Approve VLE</button>` : ""}
+                  <button type="button" onclick="markVlePaid('${vl.phone}')" class="btn-anim px-3 py-1.5 rounded-lg ${vl.paid ? "bg-slate-200 text-slate-700" : "bg-emerald-600 text-white"} font-extrabold">${vl.paid ? "✅ Paid" : "₹ Paid करा"}</button>
+                  <button type="button" onclick="deleteVle('${vl.phone}')" class="btn-anim px-2.5 py-1.5 rounded-lg bg-rose-600 text-white font-extrabold">✕</button>
                 </div>
               </div>
             `;
           }).join("");
       }
     }
+
+    window.approveVle = function (vlePhone) {
+      const vl = vles.find(item => item.phone === vlePhone);
+      if (!vl) return;
+      vl.status = "approved";
+      saveVleToCloud(vl);
+      renderAdminLists();
+      showToast(`${vl.name} चे VLE खाते मंजूर केले!`);
+    };
+
+    window.deleteVle = function (vlePhone) {
+      vles = vles.filter(item => item.phone !== vlePhone);
+      localStorage.setItem("tarikhfix_vles", JSON.stringify(vles));
+      if (db) db.collection("vles").doc(String(vlePhone)).delete().catch(() => {});
+      renderAdminLists();
+      showToast("VLE नोंदणी काढून टाकली!");
+    };
 
     window.markVlePaid = function (vlePhone) {
       const vl = vles.find(item => item.phone === vlePhone);
@@ -2559,6 +2592,7 @@
       // VLE Auth & Dashboard
       bindEvent("openVleAuthBtn", "click", () => {
         document.getElementById("loginDropdownMenu").classList.add("hidden");
+        document.getElementById("vleRegSuccessBox").classList.add("hidden");
         if (loggedInVlePhone) openVleDashboard();
         else document.getElementById("vleAuthModal").classList.remove("hidden");
       });
@@ -2566,12 +2600,14 @@
       bindEvent("tabVleLoginBtn", "click", () => {
         document.getElementById("vleLoginForm").classList.remove("hidden");
         document.getElementById("vleRegForm").classList.add("hidden");
+        document.getElementById("vleRegSuccessBox").classList.add("hidden");
         document.getElementById("tabVleLoginBtn").className = "flex-1 py-3 text-xs sm:text-sm font-extrabold border-b-2 border-blue-600 text-blue-700 bg-white";
         document.getElementById("tabVleRegBtn").className = "flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
       });
       bindEvent("tabVleRegBtn", "click", () => {
         document.getElementById("vleRegForm").classList.remove("hidden");
         document.getElementById("vleLoginForm").classList.add("hidden");
+        document.getElementById("vleRegSuccessBox").classList.add("hidden");
         document.getElementById("tabVleRegBtn").className = "flex-1 py-3 text-xs sm:text-sm font-extrabold border-b-2 border-blue-600 text-blue-700 bg-white";
         document.getElementById("tabVleLoginBtn").className = "flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500";
       });
@@ -2581,6 +2617,7 @@
         const pin = document.getElementById("vleLoginPin").value.trim();
         const found = vles.find(vl => vl.phone === phone && vl.pin === pin);
         if (!found) { showToast("चुकीचा VLE मोबाईल नंबर किंवा PIN!"); return; }
+        if (found.status !== "approved") { showToast("तुमची CSC VLE नोंदणी अद्याप ॲडमिनकडून Approve होणे बाकी आहे."); return; }
         loggedInVlePhone = found.phone;
         document.getElementById("vleAuthModal").classList.add("hidden");
         openVleDashboard();
@@ -2589,23 +2626,32 @@
       bindEvent("vleRegForm", "submit", (e) => {
         e.preventDefault();
         const phone = document.getElementById("vleRegPhone").value.trim().replace(/\D/g, "").slice(-10);
-        if (vles.some(vl => vl.phone === phone)) { showToast("हा नंबर आधीच नोंदणीकृत आहे!"); return; }
+        const pin = document.getElementById("vleRegPin").value.trim();
+        if (phone.length !== 10 || pin.length < 4) { showToast("कृपया वैध १० अंकी मोबाईल नंबर व PIN टाका."); return; }
+        if (vles.some(vl => vl.phone === phone)) { showToast("हा मोबाईल नंबर आधीच नोंदणीकृत आहे!"); return; }
         const newVle = {
           id: Date.now(),
           name: document.getElementById("vleRegName").value.trim(),
+          cscId: document.getElementById("vleRegCscId").value.trim(),
           phone,
-          pin: document.getElementById("vleRegPin").value.trim(),
+          pin,
           city: document.getElementById("vleRegCity").value.trim(),
+          status: "pending",
           points: 0,
           paid: false
         };
         vles.push(newVle);
         saveVleToCloud(newVle);
-        loggedInVlePhone = newVle.phone;
         e.target.reset();
+        document.getElementById("vleRegForm").classList.add("hidden");
+        document.getElementById("vleRegSuccessBox").classList.remove("hidden");
+        const waMsg = encodeURIComponent(`नमस्कार, मी ${newVle.name} (CSC ID: ${newVle.cscId}, मोबाईल: ${newVle.phone}) ची TarikhFix वर CSC VLE म्हणून नोंदणी केली आहे. कृपया माझे VLE खाते Approve करा.`);
+        document.getElementById("vleRegWaBtn").href = `https://wa.me/917057163216?text=${waMsg}`;
+        showToast("VLE नोंदणी सबमिट झाली!");
+      });
+      bindEvent("vleRegSuccessCloseBtn", "click", () => {
+        document.getElementById("vleRegSuccessBox").classList.add("hidden");
         document.getElementById("vleAuthModal").classList.add("hidden");
-        openVleDashboard();
-        showToast("VLE नोंदणी यशस्वी!");
       });
       bindEvent("closeVleDashBtn", "click", () => document.getElementById("vleDashboardModal").classList.add("hidden"));
       bindEvent("vleLogoutBtn", "click", () => {
