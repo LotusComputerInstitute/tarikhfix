@@ -319,15 +319,31 @@
         </form>
 
         <!-- Registration Success Screen -->
-        <div id="regSuccessBox" class="hidden text-center space-y-4 py-4">
+        <!-- Registration Success Screen -->
+        <div id="regSuccessBox" class="hidden text-center space-y-3.5 py-2">
           <div class="text-4xl">🎉</div>
           <h4 class="font-extrabold text-lg text-emerald-700">नोंदणी यशस्वी झाली!</h4>
           <p class="text-xs text-slate-600 leading-relaxed">
-            तुमची माहिती Admin कडे पाठवली आहे. खाते सुरू करण्यासाठी वार्षिक शुल्क <b>₹४९९</b> जमा करा.
+            तुमची माहिती Admin कडे पाठवली आहे. खाते सुरू करण्यासाठी वार्षिक शुल्क <b>₹४९९</b> खालीलपैकी एका पर्यायाने जमा करा:
           </p>
-          <a id="regSuccessWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
-            💬 WhatsApp वर मेसेज पाठवा (Approve साठी)
+
+          <!-- UPI & Number Box -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs space-y-1.5 text-slate-800">
+            <p class="font-bold text-amber-950">💳 पेमेंट तपशील (₹४९९ / १ वर्ष)</p>
+            <p>📱 <b>PhonePe / GPay / Paytm:</b> <span class="font-extrabold text-slate-900 select-all">7057163216</span></p>
+            <p>🔗 <b>UPI ID:</b> <span class="font-extrabold text-slate-900 select-all">ravi.kannor@ybl</span></p>
+          </div>
+
+          <!-- Direct UPI App Button (Mobile) -->
+          <a href="upi://pay?pa=ravi.kannor@ybl&pn=TarikhFix&am=499&cu=INR&tn=TarikhFix%20Registration" class="block w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition">
+            💸 ₹४९९ पेमेंट करा (GPay / PhonePe / Paytm)
           </a>
+
+          <!-- WhatsApp Screenshot Button -->
+          <a id="regSuccessWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+            💬 पेमेंट स्क्रीनशॉट WhatsApp वर पाठवा
+          </a>
+
           <button type="button" id="regSuccessCloseBtn" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
             ठीक आहे (बंद करा)
           </button>
